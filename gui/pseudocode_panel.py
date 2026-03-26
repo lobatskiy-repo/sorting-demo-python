@@ -59,7 +59,7 @@ class PseudocodePanel(tk.Frame):
         for i, lbl in enumerate(self.line_labels):
             if i == line_idx:
                 lbl.configure(
-                    bg=COLORS["accent"] + "15" if len(COLORS["accent"]) <= 7 else COLORS["bg_panel"],
+                    bg=COLORS["bg_panel"],
                     fg=COLORS["accent"],
                     font=(FONTS["mono_xs"][0], FONTS["mono_xs"][1], "bold")
                 )

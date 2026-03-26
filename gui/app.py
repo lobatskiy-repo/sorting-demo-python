@@ -21,6 +21,17 @@ from gui.theory_panel import TheoryPanel
 from gui.quiz_dialog import QuizDialog
 
 
+def _make_btn(parent, text, font, bg, fg, padx=8, pady=2, command=None):
+    """Створює кнопку на основі Label (macOS Tk9 ігнорує bg/fg у tk.Button)."""
+    lbl = tk.Label(
+        parent, text=text, font=font, bg=bg, fg=fg,
+        padx=padx, pady=pady, cursor="hand2",
+    )
+    if command:
+        lbl.bind("<Button-1>", lambda e: command())
+    return lbl
+
+
 class SortingApp:
     """Головне вікно додатку."""
 
@@ -77,19 +88,17 @@ class SortingApp:
         right_btns = tk.Frame(header, bg=COLORS["bg_main"])
         right_btns.pack(side="right")
 
-        self.sound_btn = tk.Button(
+        self.sound_btn = _make_btn(
             right_btns, text="🔇 Звук", font=FONTS["small"],
             bg=COLORS["bg_panel"], fg=COLORS["text_muted"],
-            relief="flat", padx=8, pady=2, cursor="hand2",
-            command=self._toggle_sound
+            padx=8, pady=2, command=self._toggle_sound
         )
         self.sound_btn.pack(side="left", padx=2)
 
-        tk.Button(
+        _make_btn(
             right_btns, text="🧠 Тест", font=FONTS["small"],
             bg=COLORS["bg_panel"], fg=COLORS["text_muted"],
-            relief="flat", padx=8, pady=2, cursor="hand2",
-            command=self._open_quiz
+            padx=8, pady=2, command=self._open_quiz
         ).pack(side="left", padx=2)
 
         # ── Режим ──
@@ -98,12 +107,11 @@ class SortingApp:
 
         self.mode_btns = {}
         for mode, label in [("single", "◉ Один алгоритм"), ("compare", "◎ Порівняння")]:
-            btn = tk.Button(
+            btn = _make_btn(
                 mode_frame, text=label, font=FONTS["small"],
-                bg=COLORS["accent"] if mode == "single" else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if mode == "single" else COLORS["text_muted"],
-                relief="flat", padx=12, pady=3, cursor="hand2",
-                command=lambda m=mode: self._set_mode(m)
+                bg=COLORS["accent_bright"] if mode == "single" else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if mode == "single" else COLORS["text_muted"],
+                padx=12, pady=3, command=lambda m=mode: self._set_mode(m)
             )
             btn.pack(side="left", padx=2)
             self.mode_btns[mode] = btn
@@ -120,12 +128,11 @@ class SortingApp:
         self.algo_btns = {}
         for key in ALGORITHM_ORDER:
             name = ALGORITHMS[key][0]
-            btn = tk.Button(
+            btn = _make_btn(
                 algo_frame, text=name, font=FONTS["small"],
-                bg=COLORS["accent"] if key == self.current_algo else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if key == self.current_algo else COLORS["text_muted"],
-                relief="flat", padx=8, pady=2, cursor="hand2",
-                command=lambda k=key: self._set_algo(k)
+                bg=COLORS["accent_bright"] if key == self.current_algo else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if key == self.current_algo else COLORS["text_muted"],
+                padx=8, pady=2, command=lambda k=key: self._set_algo(k)
             )
             btn.pack(side="left", padx=2)
             self.algo_btns[key] = btn
@@ -141,12 +148,11 @@ class SortingApp:
 
         for key in ALGORITHM_ORDER:
             name = ALGORITHMS[key][0]
-            btn = tk.Button(
+            btn = _make_btn(
                 self.algo2_frame, text=name, font=FONTS["small"],
                 bg=COLORS["pivot"] if key == self.current_algo2 else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if key == self.current_algo2 else COLORS["text_muted"],
-                relief="flat", padx=8, pady=2, cursor="hand2",
-                command=lambda k=key: self._set_algo2(k)
+                fg=COLORS["active_fg"] if key == self.current_algo2 else COLORS["text_muted"],
+                padx=8, pady=2, command=lambda k=key: self._set_algo2(k)
             )
             btn.pack(side="left", padx=2)
             self.algo2_btns[key] = btn
@@ -190,12 +196,11 @@ class SortingApp:
                  bg=COLORS["bg_main"], fg=COLORS["text_muted"]).pack(side="left")
         self.speed_btns = []
         for i, (label, _) in enumerate(SPEED_PRESETS):
-            btn = tk.Button(
+            btn = _make_btn(
                 ctrl_frame, text=label, font=("Consolas", 8),
-                bg=COLORS["accent"] if i == DEFAULT_SPEED_IDX else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if i == DEFAULT_SPEED_IDX else COLORS["text_muted"],
-                relief="flat", padx=4, pady=1, cursor="hand2",
-                command=lambda idx=i: self._set_speed(idx)
+                bg=COLORS["accent_bright"] if i == DEFAULT_SPEED_IDX else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if i == DEFAULT_SPEED_IDX else COLORS["text_muted"],
+                padx=4, pady=1, command=lambda idx=i: self._set_speed(idx)
             )
             btn.pack(side="left", padx=1)
             self.speed_btns.append(btn)
@@ -204,27 +209,24 @@ class SortingApp:
         action_frame = tk.Frame(self.root, bg=COLORS["bg_main"])
         action_frame.pack(fill="x", padx=10, pady=4)
 
-        self.play_btn = tk.Button(
+        self.play_btn = _make_btn(
             action_frame, text="▶ ЗАПУСК", font=FONTS["btn"],
-            bg=COLORS["btn_play"], fg=COLORS["bg_main"],
-            relief="flat", padx=20, pady=5, cursor="hand2",
-            command=self._play
+            bg=COLORS["btn_play"], fg=COLORS["active_fg"],
+            padx=20, pady=5, command=self._play
         )
         self.play_btn.pack(side="left", padx=4)
 
-        self.step_btn = tk.Button(
+        self.step_btn = _make_btn(
             action_frame, text="⏭ Крок", font=FONTS["btn"],
             bg=COLORS["bg_panel"], fg=COLORS["text"],
-            relief="flat", padx=14, pady=5, cursor="hand2",
-            command=self._step
+            padx=14, pady=5, command=self._step
         )
         self.step_btn.pack(side="left", padx=4)
 
-        self.reset_btn = tk.Button(
+        self.reset_btn = _make_btn(
             action_frame, text="↺ Скинути", font=FONTS["btn"],
             bg=COLORS["bg_panel"], fg=COLORS["text"],
-            relief="flat", padx=14, pady=5, cursor="hand2",
-            command=self._reset
+            padx=14, pady=5, command=self._reset
         )
         self.reset_btn.pack(side="left", padx=4)
 
@@ -331,8 +333,8 @@ class SortingApp:
         self.compare_mode = (mode == "compare")
         for m, btn in self.mode_btns.items():
             btn.config(
-                bg=COLORS["accent"] if m == mode else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if m == mode else COLORS["text_muted"]
+                bg=COLORS["accent_bright"] if m == mode else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if m == mode else COLORS["text_muted"]
             )
         if self.compare_mode:
             self.algo2_frame.pack(fill="x", padx=10, pady=2,
@@ -350,8 +352,8 @@ class SortingApp:
         self.current_algo = key
         for k, btn in self.algo_btns.items():
             btn.config(
-                bg=COLORS["accent"] if k == key else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if k == key else COLORS["text_muted"]
+                bg=COLORS["accent_bright"] if k == key else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if k == key else COLORS["text_muted"]
             )
         self.pseudocode.set_algorithm(key)
         self.theory.set_algorithm(key)
@@ -365,7 +367,7 @@ class SortingApp:
         for k, btn in self.algo2_btns.items():
             btn.config(
                 bg=COLORS["pivot"] if k == key else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if k == key else COLORS["text_muted"]
+                fg=COLORS["active_fg"] if k == key else COLORS["text_muted"]
             )
         self._reset()
 
@@ -374,8 +376,8 @@ class SortingApp:
         self.speed_idx = idx
         for i, btn in enumerate(self.speed_btns):
             btn.config(
-                bg=COLORS["accent"] if i == idx else COLORS["bg_panel"],
-                fg=COLORS["bg_main"] if i == idx else COLORS["text_muted"]
+                bg=COLORS["accent_bright"] if i == idx else COLORS["bg_panel"],
+                fg=COLORS["active_fg"] if i == idx else COLORS["text_muted"]
             )
 
     def _on_type_change(self, event=None):
@@ -398,8 +400,8 @@ class SortingApp:
         enabled = self.sound.toggle()
         self.sound_btn.config(
             text="🔊 Звук" if enabled else "🔇 Звук",
-            bg=COLORS["accent"] if enabled else COLORS["bg_panel"],
-            fg=COLORS["bg_main"] if enabled else COLORS["text_muted"]
+            bg=COLORS["accent_bright"] if enabled else COLORS["bg_panel"],
+            fg=COLORS["active_fg"] if enabled else COLORS["text_muted"]
         )
 
     def _open_quiz(self):
@@ -426,8 +428,10 @@ class SortingApp:
             self.generator2 = sort_fn2(self.current_array)
 
         self.running = True
-        self.play_btn.config(text="⏸ ПАУЗА", bg=COLORS["btn_pause"], command=self._pause)
-        self.step_btn.config(state="disabled")
+        self.play_btn.config(text="⏸ ПАУЗА", bg=COLORS["btn_pause"], fg=COLORS["active_fg"])
+        self.play_btn.bind("<Button-1>", lambda e: self._pause())
+        self.step_btn.config(fg=COLORS["text_muted"])
+        self.step_btn.unbind("<Button-1>")
         self.stats.set_running()
         self._animate()
 
@@ -437,8 +441,10 @@ class SortingApp:
         if self.after_id:
             self.root.after_cancel(self.after_id)
             self.after_id = None
-        self.play_btn.config(text="▶ ЗАПУСК", bg=COLORS["btn_play"], command=self._play)
-        self.step_btn.config(state="normal")
+        self.play_btn.config(text="▶ ЗАПУСК", bg=COLORS["btn_play"], fg=COLORS["active_fg"])
+        self.play_btn.bind("<Button-1>", lambda e: self._play())
+        self.step_btn.config(fg=COLORS["text"])
+        self.step_btn.bind("<Button-1>", lambda e: self._step())
         self.stats.set_paused()
 
     def _step(self):
@@ -470,8 +476,10 @@ class SortingApp:
 
         self.current_array = generate_array(self.array_size, self.array_type)
 
-        self.play_btn.config(text="▶ ЗАПУСК", bg=COLORS["btn_play"], command=self._play, state="normal")
-        self.step_btn.config(state="normal")
+        self.play_btn.config(text="▶ ЗАПУСК", bg=COLORS["btn_play"], fg=COLORS["active_fg"])
+        self.play_btn.bind("<Button-1>", lambda e: self._play())
+        self.step_btn.config(fg=COLORS["text"])
+        self.step_btn.bind("<Button-1>", lambda e: self._step())
 
         self.stats.reset()
         self.pseudocode.set_algorithm(self.current_algo)
@@ -513,8 +521,10 @@ class SortingApp:
         if all_done:
             self.running = False
             self.play_btn.config(text="▶ ЗАПУСК", bg=COLORS["bg_panel"],
-                                  fg=COLORS["text_muted"], state="disabled")
-            self.step_btn.config(state="disabled")
+                                  fg=COLORS["text_muted"])
+            self.play_btn.unbind("<Button-1>")
+            self.step_btn.config(fg=COLORS["text_muted"])
+            self.step_btn.unbind("<Button-1>")
             return
 
         self.after_id = self.root.after(self._get_speed_ms(), self._animate)
