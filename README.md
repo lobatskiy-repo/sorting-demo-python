@@ -61,18 +61,39 @@ sorting_assistant/
     └── test_algorithms.py   # Тести коректності
 ```
 
-## Збірка .exe
+## Збірка виконуваних файлів
 
+### Локально
+
+**macOS:**
 ```bash
 pip install pyinstaller
-pyinstaller --onefile --windowed --name "SortingAssistant" main.py
+pyinstaller --onefile --windowed --name "SortingAssistant" --add-data "data:data" main.py
 ```
+
+**Windows:**
+```bash
+pip install pyinstaller
+pyinstaller --onefile --windowed --name "SortingAssistant" --add-data "data;data" main.py
+```
+
+Результат буде у папці `dist/`.
+
+### Автоматично (GitHub Actions)
+
+При кожному пуші в `main` GitHub Actions автоматично збирає:
+- `SortingAssistant` — для macOS
+- `SortingAssistant.exe` — для Windows
+
+Завантажити готові файли можна у вкладці **Actions** репозиторію (розділ Artifacts).
 
 ## Технології
 
 - Python 3.10+
 - Tkinter (стандартна бібліотека)
 - JSON (зберігання даних)
+- PyInstaller (збірка виконуваних файлів)
+- GitHub Actions (CI/CD)
 
 ## Автор
 
