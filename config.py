@@ -1,5 +1,15 @@
 """Конфігурація додатку: кольори, шрифти, константи."""
 
+import sys
+import os
+
+
+def get_base_path():
+    """Повертає базовий шлях проєкту (працює і з PyInstaller)."""
+    if getattr(sys, '_MEIPASS', None):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.abspath(__file__))
+
 COLORS = {
     "bg_main":     "#0f172a",
     "bg_panel":    "#1e293b",

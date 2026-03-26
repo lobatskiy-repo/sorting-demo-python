@@ -5,7 +5,7 @@ from tkinter import messagebox
 import json
 import os
 import random
-from config import COLORS, FONTS
+from config import COLORS, FONTS, get_base_path
 
 
 class QuizDialog(tk.Toplevel):
@@ -21,7 +21,7 @@ class QuizDialog(tk.Toplevel):
         self.grab_set()
 
         # Завантаження питань
-        data_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "quiz.json")
+        data_path = os.path.join(get_base_path(), "data", "quiz.json")
         with open(data_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         self.questions = data["questions"]

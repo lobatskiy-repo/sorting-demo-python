@@ -3,7 +3,7 @@
 import tkinter as tk
 import json
 import os
-from config import COLORS, FONTS
+from config import COLORS, FONTS, get_base_path
 
 
 class PseudocodePanel(tk.Frame):
@@ -28,7 +28,7 @@ class PseudocodePanel(tk.Frame):
         self._current_algo = None
 
         # Завантаження даних
-        data_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "pseudocode.json")
+        data_path = os.path.join(get_base_path(), "data", "pseudocode.json")
         with open(data_path, "r", encoding="utf-8") as f:
             self.pseudocode_data = json.load(f)
 

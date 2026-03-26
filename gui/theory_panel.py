@@ -3,7 +3,7 @@
 import tkinter as tk
 import json
 import os
-from config import COLORS, FONTS
+from config import COLORS, FONTS, get_base_path
 
 
 class TheoryPanel(tk.Frame):
@@ -13,7 +13,7 @@ class TheoryPanel(tk.Frame):
         super().__init__(parent, bg=COLORS["bg_panel"], **kwargs)
 
         # Завантажуємо дані
-        data_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "theory.json")
+        data_path = os.path.join(get_base_path(), "data", "theory.json")
         with open(data_path, "r", encoding="utf-8") as f:
             self.theory_data = json.load(f)
 
