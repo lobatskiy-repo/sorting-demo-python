@@ -1,0 +1,53 @@
+{
+    "bubble": [
+        "for i = 0 to n-2:",
+        "  for j = 0 to n-2-i:",
+        "    if a[j] > a[j+1]:",
+        "      swap(a[j], a[j+1])",
+        "  if no swaps → break"
+    ],
+    "selection": [
+        "for i = 0 to n-2:",
+        "  min_idx = i",
+        "  for j = i+1 to n-1:",
+        "    if a[j] < a[min_idx]:",
+        "      min_idx = j",
+        "  swap(a[i], a[min_idx])"
+    ],
+    "insertion": [
+        "for i = 1 to n-1:",
+        "  key = a[i]",
+        "  j = i - 1",
+        "  while j≥0 and a[j]>key:",
+        "    a[j+1] = a[j]; j--",
+        "  a[j+1] = key"
+    ],
+    "quick": [
+        "quicksort(a, lo, hi):",
+        "  if lo >= hi: return",
+        "  pivot = a[hi]; i = lo",
+        "  for j = lo to hi-1:",
+        "    if a[j] < pivot:",
+        "      swap(a[i],a[j]); i++",
+        "  swap(a[i], a[hi])",
+        "  qs(lo,i-1); qs(i+1,hi)"
+    ],
+    "merge": [
+        "mergesort(a, lo, hi):",
+        "  if lo >= hi: return",
+        "  mid = (lo+hi) / 2",
+        "  mergesort(lo, mid)",
+        "  mergesort(mid+1, hi)",
+        "  merge(a, lo, mid, hi)"
+    ],
+    "counting": [
+        "max_val = max(a)",
+        "count[0..max] = 0",
+        "for x in a:",
+        "  count[x] += 1",
+        "idx = 0",
+        "for v = 0 to max:",
+        "  while count[v] > 0:",
+        "    a[idx]=v; idx++; cnt--"
+    ]
+}
